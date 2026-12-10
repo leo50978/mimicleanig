@@ -2,10 +2,9 @@ const promoDialog = document.getElementById('promoDialog');
 const promoStatus = document.getElementById('promoStatus');
 const promoVideo = document.getElementById('promoVideo');
 const filmImages = [
-  'assets/clino-film-home.webp', 'assets/clino-film-kitchen.webp',
-  'assets/clino-film-office.webp', 'assets/clino-film-yacht-wash.webp',
-  'assets/clino-film-yacht-interior.webp', 'assets/clino-film-yacht-glass.webp',
-  'assets/clino-film-yacht-cabin.webp'
+  'assets/illustrative/bathroom-vanity.webp', 'assets/illustrative/kitchen-cabinets.webp',
+  'assets/illustrative/oven-interior.webp', 'assets/illustrative/kitchen-sink.webp',
+  'assets/illustrative/vanity-mirror.webp', 'assets/illustrative/commercial-washroom-sink.webp'
 ];
 let filmUrl = '';
 let generating = false;
@@ -34,7 +33,7 @@ async function generateFilm() {
       recorder.onerror = () => reject(new Error('Recording failed'));
       recorder.onstop = () => resolve(new Blob(parts, { type: mimeType }));
     });
-    promoStatus.textContent = 'Creating your 7-scene Clino film…';
+    promoStatus.textContent = 'Creating your six-scene Clino film…';
     recorder.start();
     const start = performance.now();
     const duration = 1050;
@@ -49,8 +48,8 @@ async function generateFilm() {
       const gradient = ctx.createLinearGradient(0,280,0,540);
       gradient.addColorStop(0,'rgba(13,26,64,0)'); gradient.addColorStop(1,'rgba(13,26,64,.78)');
       ctx.fillStyle = gradient; ctx.fillRect(0,250,960,290);
-      ctx.fillStyle = '#b8f4ff'; ctx.font = '800 18px Nunito Sans, sans-serif'; ctx.fillText('FLORIDA HOME & YACHT CLEANING', 54, 423);
-      ctx.fillStyle = '#ffffff'; ctx.font = '700 43px "DM Sans", sans-serif'; ctx.fillText(['Every detail, cared for.','Fresh spaces, ready to enjoy.','A clearer view, on the water.','Polished with a lighter touch.','A calm cabin starts here.','A brighter boat, inside and out.','Make room for a perfect day.'][slide], 54, 474);
+      ctx.fillStyle = '#b8f4ff'; ctx.font = '800 18px Nunito Sans, sans-serif'; ctx.fillText('ILLUSTRATIVE SERVICE SCENES', 54, 423);
+      ctx.fillStyle = '#ffffff'; ctx.font = '700 43px "DM Sans", sans-serif'; ctx.fillText(['Fresh bathroom inspiration.','Kitchen cabinetry, refreshed.','Appliance care details.','Clean sinks and counters.','A bright bathroom vanity.','Tidy shared washroom surfaces.'][slide], 54, 474);
       if (elapsed < duration * images.length) requestAnimationFrame(draw); else recorder.stop();
     };
     requestAnimationFrame(draw);
@@ -65,7 +64,7 @@ async function generateFilm() {
     promoStatus.textContent = 'The film could not be prepared here. You can still explore our services or call Clino.';
   } finally { generating = false; }
 }
-document.getElementById('openPromo')?.addEventListener('click', () => { promoDialog.showModal(); generateFilm(); });
+document.querySelectorAll('[data-open-promo]').forEach(trigger => trigger.addEventListener('click', event => { event.preventDefault(); promoDialog?.showModal(); generateFilm(); }));
 document.querySelector('[data-close-promo]')?.addEventListener('click', () => { promoVideo.pause(); promoDialog.close(); });
 promoDialog?.addEventListener('click', event => { if (event.target === promoDialog) { promoVideo.pause(); promoDialog.close(); } });
 promoDialog?.addEventListener('close', () => promoVideo.pause());

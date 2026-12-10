@@ -52,41 +52,7 @@
   }));
   document.querySelector('.dialog-close')?.addEventListener('click', () => dialog?.close());
   dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  const animate = () => {
-    if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion:reduce)').matches) {
-      document.querySelectorAll('.rise').forEach(item => { item.style.opacity = 1; item.style.transform = 'none'; });
-      document.querySelectorAll('[data-count]').forEach(item => { item.textContent = `${item.dataset.count}${item.dataset.suffix || ''}`; });
-      return;
-    }
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.utils.toArray('.rise').forEach((item, index) => gsap.fromTo(item, { y: 25, opacity: 0 }, { y: 0, opacity: 1, duration: .75, delay: Math.min(index % 3, 2) * .06, ease: 'power3.out', scrollTrigger: { trigger: item, start: 'top 88%', once: true } }));
-    gsap.utils.toArray('h1,.section-title').forEach((heading, index) => {
-      if (heading.dataset.letterReady) return;
-      heading.dataset.letterReady = 'true';
-      const text = heading.textContent.trim();
-      heading.setAttribute('aria-label', text);
-      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
-      const textNodes = [];
-      while (walker.nextNode()) textNodes.push(walker.currentNode);
-      textNodes.forEach(node => {
-        const fragment = document.createDocumentFragment();
-        node.textContent.split(/(\s+)/).forEach(part => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) fragment.append(document.createTextNode(part));
-          else {
-            const word = document.createElement('span'); word.className = 'letter-word';
-            [...part].forEach(char => { const span = document.createElement('span'); span.setAttribute('aria-hidden', 'true'); span.className = 'letter-char'; span.textContent = char; word.append(span); });
-            fragment.append(word);
-          }
-        });
-        node.replaceWith(fragment);
-      });
-      gsap.fromTo(heading.querySelectorAll('.letter-char'), { yPercent: 70, opacity: 0, rotateX: -45 }, { yPercent: 0, opacity: 1, rotateX: 0, duration: .45, stagger: .018, ease: 'power3.out', delay: index === 0 ? .15 : 0, scrollTrigger: index ? { trigger: heading, start: 'top 85%', once: true } : undefined });
-    });
-    document.querySelectorAll('[data-count]').forEach(item => {
-      const state = { value: 0 }; const end = Number(item.dataset.count);
-      gsap.to(state, { value: end, snap: { value: 1 }, duration: 1.5, ease: 'power2.out', onUpdate: () => { item.textContent = `${Math.round(state.value)}${item.dataset.suffix || ''}`; }, scrollTrigger: { trigger: item, start: 'top 90%', once: true } });
-    });
-  };
-  window.addEventListener('load', animate, { once: true });
+  document.querySelectorAll('.rise').forEach(item => { item.style.opacity = 1; item.style.transform = 'none'; });
+  document.querySelectorAll('[data-count]').forEach(item => { item.textContent = `${item.dataset.count}${item.dataset.suffix || ''}`; });
+
 })();

@@ -15,10 +15,11 @@
 
   const knownServiceTypes = new Set([
     'home_cleaning', 'office_cleaning', 'airbnb_turnover', 'move_in_out',
-    'deep_cleaning', 'yacht_cleaning', 'kosher_friendly_cleaning'
+    'deep_cleaning', 'yacht_cleaning', 'kosher_friendly_cleaning', 'kosher_friendly_cleaning'
   ]);
   const serviceTypeFor = value => {
     const text = String(value || '').toLowerCase();
+    if (/kosher/.test(text)) return 'kosher_friendly_cleaning';
     if (/kosher/.test(text)) return 'kosher_friendly_cleaning';
     if (/yacht|boat|marine/.test(text)) return 'yacht_cleaning';
     if (/office|commercial/.test(text)) return 'office_cleaning';
@@ -28,6 +29,7 @@
     if (/home|residential|house/.test(text)) return 'home_cleaning';
 
     const path = location.pathname.toLowerCase();
+    if (/kosher/.test(path)) return 'kosher_friendly_cleaning';
     if (/yacht/.test(path)) return 'yacht_cleaning';
     if (/office/.test(path)) return 'office_cleaning';
     if (/kosher/.test(path)) return 'kosher_friendly_cleaning';

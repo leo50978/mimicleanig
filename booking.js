@@ -9,6 +9,9 @@ const localToday = () => {
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 };
 if (dateInput) dateInput.min = localToday();
+const requestedService = new URLSearchParams(location.search).get('service');
+const serviceSelect = form?.elements.plan;
+if (requestedService && serviceSelect instanceof HTMLSelectElement && [...serviceSelect.options].some(option => option.value === requestedService)) serviceSelect.value = requestedService;
 document.querySelectorAll('[data-book-plan]').forEach(button => button.addEventListener('click', () => {
   const plan = button.closest('.plan')?.querySelector('h3')?.textContent.trim() || button.dataset.bookPlan;
   form.elements.plan.value = plan;
